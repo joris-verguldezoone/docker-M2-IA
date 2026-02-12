@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Docker - {{ env|upper }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            {% if image_exists %}
+            background-image: url('/data/background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            {% else %}
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            {% endif %}
+        }
+        
+        .overlay {
+            min-height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .env-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: {{ 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' if env == 'prod' else 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' }};
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: {{ '#f5576c' if env == 'prod' else '#00f2fe' }};
+        }
+        
+        button {
+            background: {{ 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' if env == 'prod' else 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' }};
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .messages {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .messages h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .message-item {
+            padding: 12px;
+            background: #f8f9fa;
+            border-left: 4px solid {{ '#f5576c' if env == 'prod' else '#00f2fe' }};
+            margin-bottom: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #333;
+        }
+        
+        .no-messages {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+            font-style: italic;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            color: #1976d2;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="container">
+            <div class="env-badge">
+                Environnement: {{ env }}
+            </div>
+            
+            <div class="card">
+                <h1>📝 Poster un message</h1>
+                
+                {% if not image_exists %}
+                <div class="info-box">
+                    ℹ️ L'image background.jpg n'est pas présente dans le volume. Un dégradé est utilisé par défaut.
+                </div>
+                {% endif %}
+                
+                <form action="/post" method="POST">
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Écrivez votre message ici..." required></textarea>
+                    </div>
+                    <button type="submit">Envoyer le message</button>
+                </form>
+            </div>
+            
+            <div class="messages">
+                <h2>💬 Messages ({{ messages|length }})</h2>
+                
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="message-item">{{ message|trim }}</div>
+                    {% endfor %}
+                {% else %}
+                    <div class="no-messages">
+                        Aucun message pour le moment. Soyez le premier à poster !
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
