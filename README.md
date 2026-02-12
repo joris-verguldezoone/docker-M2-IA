@@ -276,6 +276,5 @@ Projet d'exemple libre d'utilisation.
 
 ---
 
-# Python Anywhere 
-flux video 
-tracking 
+## Interprétation DEV PROD
+L'utilisation de la DEV et PROD dans le code n'illustre pas réellement la gestion de projet que l'on pourrait en attendre, le mieux reste d'avoir des branches séparer qui ont leur propre environnement. Typiquement 2 branches protégées: main, develop, ou bien dev et prod et faire en sorte de protéger ces branches avec des pull request ainsi qu'un environnement complet et adapté pour les deux environnement.  
